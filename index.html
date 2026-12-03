@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NEO/RADAR — Monitoramento Espacial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet">
+
     <style>
         :root {
             color-scheme: dark;
@@ -465,26 +467,104 @@
             letter-spacing: .08em;
         }
 
-        footer {
-            padding: 1.4rem 1rem 1.8rem;
+               footer {
+            padding: 1.6rem 1.25rem 2.2rem;
             border-top: 1px solid rgba(132, 212, 255, .14);
-            color: #8398ad;
-            text-align: center;
-            font-size: .82rem;
-            letter-spacing: .04em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        footer a {
+        .credits-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .tech-badge {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            background: rgba(7, 18, 35, .82);
+            border: 1px solid rgba(101, 246, 255, .32);
+            backdrop-filter: blur(12px);
+            padding: .55rem 1.05rem;
+            border-radius: 14px;
+            font-size: .82rem;
+            color: var(--muted);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .4), inset 0 1px rgba(255, 255, 255, .06);
+        }
+
+        .dev-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
             color: var(--accent);
             text-decoration: none;
-            transition: text-shadow .2s, color .2s;
+            font-family: 'Orbitron', Consolas, monospace;
+            font-weight: 700;
+            letter-spacing: .04em;
+            transition: all .25s ease;
         }
 
-        footer a:hover,
-        footer a:focus-visible {
-            color: #e9fcff;
-            text-shadow: 0 0 10px rgba(101, 246, 255, .75);
+        .dev-link .code-tag {
+            color: var(--safe);
+            font-weight: 900;
         }
+
+        .dev-link:hover,
+        .dev-link:focus-visible {
+            color: #e9fcff;
+            text-shadow: 0 0 12px rgba(101, 246, 255, .85);
+            transform: translateY(-1px);
+        }
+
+        .ownership-box {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            background: rgba(7, 18, 35, .82);
+            border: 1px solid rgba(132, 212, 255, .2);
+            backdrop-filter: blur(12px);
+            padding: .42rem .95rem;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .4), inset 0 1px rgba(255, 255, 255, .06);
+        }
+
+        .ownership-label {
+            font-family: 'Orbitron', Consolas, monospace;
+            font-size: .68rem;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            color: #8398ad;
+        }
+
+        .inst-logos {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+        }
+
+        .inst-logo {
+            height: 38px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 7px;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .inst-logo.round-logo {
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .28);
+        }
+
+        .inst-logo:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 14px rgba(101, 246, 255, .5);
+        }
+
 
         .neo-dialog {
             width: min(560px, calc(100% - 2rem));
@@ -639,10 +719,25 @@
         <!-- Os cartões aparecerão aqui -->
     </div>
 
-    <footer>
-        &lt;/&gt; desenvolvido por
-        <a href="https://www.instagram.com/tatiladurao/" target="_blank" rel="noopener noreferrer">@tatiladurao</a>
+       <footer>
+        <div class="credits-wrapper">
+            <div class="tech-badge">
+                <span>Desenvolvido por</span>
+                <a href="https://www.instagram.com/tatiladurao/" target="_blank" rel="noopener noreferrer" class="dev-link">
+                    <span class="code-tag">&lt;/&gt;</span> @tatiladurao
+                </a>
+            </div>
+
+            <div class="ownership-box">
+                <span class="ownership-label">Propriedade de</span>
+                <div class="inst-logos">
+                    <img src="logo-open-unesp.jpg" alt="UNESP" class="inst-logo">
+                    <img src="logo observatorio.png" alt="Observatório de Astronomia" class="inst-logo round-logo">
+                </div>
+            </div>
+        </div>
     </footer>
+
 
     <dialog class="neo-dialog" aria-labelledby="dialog-title">
         <div class="dialog-image" role="img" aria-label="Ilustração artística de um asteroide no espaço">
